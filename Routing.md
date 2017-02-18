@@ -1,3 +1,5 @@
+## 基本操作
+
 ```php
 Route::get('/', function () {
     return "HELLO";
@@ -75,5 +77,40 @@ Route::post('/err', function(){
        'result' => 'NG',
         'messages' => '引数を設定してください',
     ], 400);
+});
+```
+
+## GROUP
+```
+Route::group(['prefix' => 'todos'], function() {
+    Route::get('', [
+        'as' => 'todos.index',
+        'users' => 'TodosController@index',
+    ]);
+
+    Route::post('', [
+        'as' => 'todos.store',
+        'users' => 'TodosController@store',
+    ]);
+
+    Route::post('{id}/update', [
+        'as' => 'todos.update',
+        'users' => 'TodosController@update',
+    ]);
+
+    Route::put('{id}/title', [
+        'as' => 'todos.update-title',
+        'users' => 'TodosController@ajaxUpdateTitle',
+    ]);
+
+    Route::post('{id}/delete', [
+        'as' => 'todos.delete',
+        'users' => 'TodosController@delete',
+    ]);
+
+    Route::post('{id}/restore', [
+        'as' => 'todos.restore',
+        'users' => 'TodosController@restore',
+    ]);
 });
 ```
