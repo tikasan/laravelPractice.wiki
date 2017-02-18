@@ -81,7 +81,7 @@ Route::post('/err', function(){
 ```
 
 ## GROUP
-```
+```php
 Route::group(['prefix' => 'todos'], function() {
     Route::get('', [
         'as' => 'todos.index',
