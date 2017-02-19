@@ -24,6 +24,12 @@ php artisan serve --port 8888 --host 0.0.0.0
 php artisan make:migration table名
 ```
 
+## Controller
+
+```
+php artisan make:controller 名前
+```
+
 ### Model
 
 ```bash
